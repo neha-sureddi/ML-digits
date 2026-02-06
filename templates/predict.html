@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digit Classifier</title>
+</head>
+<body>
+  <h2> Upload a Handwritten Digit</h2>
+  <form action="/predict" method="post" enctype="multipart/form-data">
+    <input type="file" name="digit_image" accept="image/*" required>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if prediction is not none %}
+    <h3>Predicted Digit: {{ prediction }}</h3>
+  {% endif %}
+</body>
+</html>
